@@ -1,0 +1,23 @@
+services:
+  land-page:
+    image: ghcr.io/daniel24maio/land-page:latest
+    container_name: land-page
+    restart: unless-stopped
+    # Se usar Cloudflare Tunnel ou Reverse Proxy na mesma rede Docker,
+    # você pode remover o bloco "ports" abaixo para não expor a porta no host.
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # Descomente o bloco de redes abaixo caso seu Reverse Proxy (NPM/Traefik)
+    # ou cloudflared esteja em uma rede Docker externa compartilhada:
+    # networks:
+    #   - proxy_network
+
+# networks:
+#   proxy_network:
+#     external: true
