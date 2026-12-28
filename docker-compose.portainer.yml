@@ -10,7 +10,7 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1"]
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1" ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -23,4 +23,4 @@ networks:
     external: true
     # Substitua pelo nome exato da rede com subnet 172.19.0.0/16 no Portainer (menu Networks)
     # onde o container "cloudflared" está conectado (ex.: chatifme_default, proxy, etc.)
-    name: NOME_DA_REDE_172_19
+    name: ai_network
