@@ -3,21 +3,24 @@ services:
     image: ghcr.io/daniel24maio/land-page:latest
     container_name: land-page
     restart: unless-stopped
-    # Se usar Cloudflare Tunnel ou Reverse Proxy na mesma rede Docker,
-    # você pode remover o bloco "ports" abaixo para não expor a porta no host.
     ports:
+      # A porta 8080 do host está livre (open-webui usa 3131:8080).
+      # Se preferir seguir a sequência de 8081/8082/8088, pode trocar para "8083:80".
       - "8080:80"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 10s
-    # Descomente o bloco de redes abaixo caso seu Reverse Proxy (NPM/Traefik)
-    # ou cloudflared esteja em uma rede Docker externa compartilhada:
-    # networks:
-    #   - proxy_network
+    networks:
+      - tunnel_net
 
-# networks:
-#   proxy_network:
-#     external: true
+networks:
+  tunnel_net:
+    external: true
+    # Substitua pelo nome exato da rede com subnet 172.19.0.0/16 no Portainer (menu Networks)
+    # onde o container "cloudflared" está conectado (ex.: chatifme_default, proxy, etc.)
+    name: NOME_DA_REDE_172_19
