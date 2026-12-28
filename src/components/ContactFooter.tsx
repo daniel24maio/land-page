@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PALETTE, PROFILE } from '../data/profile';
+import { PROFILE } from '../data/profile';
 
 export function ContactFooter() {
   return (
@@ -59,23 +59,8 @@ export function ContactFooter() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#715E5B]/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#EEEEEE]/65">
+        <div className="mt-12 pt-6 border-t border-[#715E5B]/40 flex items-center justify-center sm:justify-between gap-3 text-xs text-[#EEEEEE]/65">
           <p>© {new Date().getFullYear()} {PROFILE.fullName}</p>
-          <div className="flex items-center gap-2 font-mono">
-            {PALETTE.map((color) => (
-              <span
-                key={color.hex}
-                title={`${color.role}: ${color.hex}`}
-                className="inline-flex items-center gap-1"
-              >
-                <span
-                  className="w-2.5 h-2.5 rounded-xs border border-white/30"
-                  style={{ backgroundColor: color.hex }}
-                />
-                <span className="hidden sm:inline">{color.hex}</span>
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </footer>
